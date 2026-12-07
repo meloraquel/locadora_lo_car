@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block titulo %}Locações | LO/CAR{% endblock %}
+{% block conteudo %}
+<header class="page-heading">
+       <div>
+              <span class="page-eyebrow">Jornadas em andamento</span>
+              <h1>Locações</h1>
+              <p>Acompanhe os períodos e confirme as devoluções.</p>
+       </div>
+       <a href="{% url 'locacoes:novo' %}" class="btn btn-primary">+ Nova locação</a>
+</header>
+<section class="data-panel">
+       <div class="table-responsive">
+              <table class="table table-hover">
+                     <thead>
+                            <tr>
+                                   <th>Cliente</th>
+                                   <th>Carro</th>
+                                   <th>Retirada</th>
+                                   <th>Devolução</th>
+                                   <th>Valor total</th>
+                                   <th>Devolvida</th>
+                            </tr>
+                     </thead>
+                     <tbody>
+                            {% for locacao in locacoes %}
+                            <tr>
+                                   <td><strong>{{ locacao.cliente }}</strong></td>
+                                   <td>{{ locacao.carro }}</td>
+                                   <td>{{ locacao.data_retirada }}</td>
+                                   <td>{{ locacao.data_devolucao }}</td>
+                                   <td>R$ {{ locacao.valor_total }}</td>
+                                   <td>
+                                          <form method="post" action="{% url 'locacoes:atualizar_devolucao' locacao.pk %}"
+                                                 class="d-flex align-items-center gap-2">
+                                                 {% csrf_token %}
+                                                 <input class="form-check-input m-0" type="checkbox" name="devolvida" value="1" {% if not locacao.ativa %}checked{% endif %} aria-label="Marcar locação como devolvida">
+                                                 <button type="submit" class="btn btn-sm btn-success">Salvar</button>
+                                          </form>
+                                   </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="6" class="text-center empty-state">Nenhuma locação cadastrada ainda.</td></tr>
+                            {% endfor %}
+                     </tbody>
+              </table>
+       </div>
+</section>
+{% endblock %}

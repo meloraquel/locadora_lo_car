@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block titulo %}Frota | LO/CAR{% endblock %}
+{% block conteudo %}
+<header class="page-heading">
+    <div>
+        <span class="page-eyebrow">Garagem LO/CAR</span>
+        <h1>Frota</h1>
+        <p>Consulte os veículos e sua disponibilidade.</p>
+    </div>
+    <a href="{% url 'carros:novo' %}" class="btn btn-primary">+ Novo carro</a>
+</header>
+
+<section class="data-panel">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Ano</th>
+                    <th>Placa</th>
+                    <th>Diária</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for carro in carros %}
+                <tr>
+                    <td>{{ carro.marca }}</td>
+                    <td><strong>{{ carro.modelo }}</strong></td>
+                    <td>{{ carro.ano }}</td>
+                    <td>{{ carro.placa }}</td>
+                    <td>R$ {{ carro.valor_diaria }}</td>
+                    <td>
+                        {% if carro.disponivel %}
+                        <span class="badge rounded-pill bg-success">Disponível</span>
+                        {% else %}
+                        <span class="badge rounded-pill bg-danger">Alugado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center empty-state">Nenhum carro cadastrado ainda.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

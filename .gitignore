@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+ENV/
+
+# Django e banco de dados local
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+
+# Configurações e segredos locais
+.env
+.env.*
+!.env.example
+
+# Testes, cobertura e ferramentas
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs e arquivos do sistema
+*.log
+.DS_Store
+Thumbs.db
