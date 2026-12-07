@@ -14,13 +14,13 @@ Sistema web para gerenciar carros, clientes e locações, desenvolvido com Djang
 ## Tecnologias
 
 - Python
-- Django 6.1.4
-- SQLite em desenvolvimento local
-- PostgreSQL no Render
+- Django 6.1.3
+- SQLite
+- Bootstrap 5, carregado por CDN
 
 ## Requisitos
 
-- Python 3.14.10 (versão definida para o Render).
+- Python instalado.
 - Git.
 - Acesso à internet para instalar as dependências. A interface também carrega o Bootstrap por CDN.
 
@@ -55,18 +55,6 @@ python manage.py runserver
 ```
 
 Abra <http://127.0.0.1:8000/> no navegador.
-
-## Deploy no Render
-
-O arquivo `render.yaml` configura o serviço web, o PostgreSQL, as dependências e as variáveis de ambiente. Para publicar:
-
-1. Envie o projeto para um repositório GitHub, mantendo `render.yaml` na raiz.
-2. No Render, escolha **New > Blueprint** e conecte o repositório.
-3. Revise os serviços e clique em **Apply**. O build instala as dependências e coleta os arquivos estáticos; a inicialização aplica as migrações.
-
-O `SECRET_KEY` é gerado pelo Render e `DEBUG` fica desativado no serviço. Localmente, o projeto continua usando SQLite.
-
-**Atenção:** o plano gratuito do PostgreSQL no Render expira após 30 dias. Use um plano pago se precisar manter os dados. Serviços web gratuitos também podem “dormir” quando ficam sem tráfego.
 
 ## Páginas
 
